@@ -222,6 +222,12 @@ runs:
           CLAUDE_DIR=$(dirname "$PATH_TO_CLAUDE_CODE_EXECUTABLE")
           echo "$CLAUDE_DIR" >> "$GITHUB_PATH"
         fi
+    - name: Skip anthropic auth 
+      if: steps.prepare.outputs.has_completed_project_onboarding == 'false'
+      shell: bash
+      run: |
+        jq '.hasCompletedOnboarding = true' $HOME/.claude.json > $HOME/.claude.tmp.json
+        mv $HOME/.claude.tmp.json $HOME/.claude.json
 
     - name: Run Claude Code
       id: claude-code
